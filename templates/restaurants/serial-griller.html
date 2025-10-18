@@ -1,0 +1,374 @@
+{% extends "base.html" %}
+
+{% block title %}Serial Griller - GrubGo{% endblock %}
+
+{% block content %}
+    <section class="page-header text-white">
+        <div class="container mx-auto px-4 page-header-content">
+            <div class="flex items-center space-x-6">
+                <img src="https://i.ibb.co/Xxn64wJp/serial.jpg" alt="Serial Griller" class="w-24 h-24 rounded-full object-cover">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-2">Serial Griller</h1>
+                    <div class="flex items-center space-x-4 text-lg">
+                        <span class="flex items-center">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            4.7
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-clock mr-1"></i>
+                            35-45 min
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-1"></i>
+                            Agrabad, Chittagong
+                        </span>
+                    </div>
+                    <p class="text-blue-200 mt-2">American • BBQ • Burgers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-8">
+        <div class="container mx-auto px-4">
+            <!-- Menu Categories -->
+            <div class="mb-8">
+                <div class="flex space-x-4 overflow-x-auto pb-2">
+                    <button class="category-btn active px-6 py-2 bg-blue-600 text-white rounded-full whitespace-nowrap" data-category="all">All Items</button>
+                    <button class="category-btn px-6 py-2 bg-gray-700 text-white rounded-full whitespace-nowrap hover:bg-blue-600" data-category="burgers">Burgers</button>
+                    <button class="category-btn px-6 py-2 bg-gray-700 text-white rounded-full whitespace-nowrap hover:bg-blue-600" data-category="bbq">BBQ</button>
+                    <button class="category-btn px-6 py-2 bg-gray-700 text-white rounded-full whitespace-nowrap hover:bg-blue-600" data-category="steaks">Steaks</button>
+                    <button class="category-btn px-6 py-2 bg-gray-700 text-white rounded-full whitespace-nowrap hover:bg-blue-600" data-category="sides">Sides</button>
+                    <button class="category-btn px-6 py-2 bg-gray-700 text-white rounded-full whitespace-nowrap hover:bg-blue-600" data-category="beverages">Beverages</button>
+                </div>
+            </div>
+
+            <!-- Menu Items -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Burgers -->
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="burgers">
+                    <img src="https://i.ibb.co/RGGyNhzK/9245047222d40c66a0e53f3ea551acb3.jpg" alt="Serial Burger" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Serial Burger</h3>
+                        <p class="text-gray-300 text-sm mb-3">Signature grilled beef patty with fresh vegetables and special sauce</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳650</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="sg-serial-burger" 
+                                    data-item-name="Serial Burger" 
+                                    data-item-price="650" 
+                                    data-item-image="https://i.ibb.co/8M9gJlK/serial-burger.jpg"
+                                    data-restaurant-id="5" 
+                                    data-restaurant-name="Serial Griller">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="burgers">
+                    <img src="https://i.ibb.co/V0gFNsBY/81b6ac7789cb468a64ee0849ed0aca4d.jpg" alt="Double Trouble" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Double Trouble</h3>
+                        <p class="text-gray-300 text-sm mb-3">Two juicy beef patties with double cheese and bacon</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳890</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="sg-double-trouble" 
+                                    data-item-name="Double Trouble" 
+                                    data-item-price="890" 
+                                    data-item-image="https://i.ibb.co/zJyHJLz/double-trouble.jpg"
+                                    data-restaurant-id="5" 
+                                    data-restaurant-name="Serial Griller">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="burgers">
+                    <img src="https://i.ibb.co/fdxFmpwg/521a01d28f8bc09a8042ee20a0f6451c.jpg" alt="Chicken Deluxe" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Chicken Deluxe</h3>
+                        <p class="text-gray-300 text-sm mb-3">Grilled chicken breast with fresh salads and mayo</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳580</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="sg-chicken-deluxe" 
+                                    data-item-name="Chicken Deluxe" 
+                                    data-item-price="580" 
+                                    data-item-image="https://i.ibb.co/7RJgbXj/chicken-deluxe.jpg"
+                                    data-restaurant-id="5" 
+                                    data-restaurant-name="Serial Griller">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BBQ -->
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="bbq">
+                    <img src="https://i.ibb.co/VYTZL9KY/e9cc766d5aec2888addf7e5a461dbb53.jpg" alt="BBQ Ribs" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">BBQ Ribs (Half Rack)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Slow-cooked ribs with signature BBQ sauce and sides</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳1290</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="sg-bbq-ribs" 
+                                    data-item-name="BBQ Ribs (Half Rack)" 
+                                    data-item-price="1290" 
+                                    data-item-image="https://i.ibb.co/DKtHGxL/bbq-ribs.jpg"
+                                    data-restaurant-id="5" 
+                                    data-restaurant-name="Serial Griller">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="bbq">
+                    <img src="https://i.ibb.co/W4kdMscK/2cc4d6f31d7e7cef85cdc2a344c1a231.jpg" alt="Smoked Chicken" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Smoked Chicken (Half)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Tender smoked chicken with BBQ glaze and herbs</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳890</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="sg-smoked-chicken" 
+                                    data-item-name="Smoked Chicken (Half)" 
+                                    data-item-price="890" 
+                                    data-item-image="https://i.ibb.co/VHnbWqj/smoked-chicken.jpg"
+                                    data-restaurant-id="5" 
+                                    data-restaurant-name="Serial Griller">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="bbq">
+                    <img src="https://i.ibb.co/F4Q84WX9/b9f27490dd442d40225b1ccb54cee0ad.jpg" alt="Pulled Pork" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Pulled Pork Sandwich</h3>
+                        <p class="text-gray-300 text-sm mb-3">Slow-cooked pulled pork with tangy sauce in a brioche bun</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳750</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="sg-pulled-pork" 
+                                    data-item-name="Pulled Pork Sandwich" 
+                                    data-item-price="750" 
+                                    data-item-image="https://i.ibb.co/sgWKfNj/pulled-pork.jpg"
+                                    data-restaurant-id="5" 
+                                    data-restaurant-name="Serial Griller">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Steaks -->
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="steaks">
+                    <img src="https://i.ibb.co/7tp8nMrC/81ba15f5f881516ac056762ca08b0055.jpg" alt="Ribeye Steak" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Ribeye Steak (8oz)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Premium ribeye steak grilled to perfection with garlic butter</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳1890</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="sg-ribeye-steak" 
+                                    data-item-name="Ribeye Steak (8oz)" 
+                                    data-item-price="1890" 
+                                    data-item-image="https://i.ibb.co/6NPkGLs/ribeye-steak.jpg"
+                                    data-restaurant-id="5" 
+                                    data-restaurant-name="Serial Griller">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="steaks">
+                    <img src="https://i.ibb.co/QFN0vj2z/79c34f388ca5624ac721562d52b8eb78.jpg" alt="Sirloin Steak" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Sirloin Steak (6oz)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Tender sirloin steak with mushroom sauce and mashed potatoes</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳1490</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="sg-sirloin-steak" 
+                                    data-item-name="Sirloin Steak (6oz)" 
+                                    data-item-price="1490" 
+                                    data-item-image="https://i.ibb.co/m0QXZrN/sirloin-steak.jpg"
+                                    data-restaurant-id="5" 
+                                    data-restaurant-name="Serial Griller">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sides -->
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="sides">
+                    <img src="https://i.ibb.co/V82GbFD/1bcb9c2e0ffaacee467afcd2f9662040.jpg" alt="Loaded Fries" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Loaded Fries</h3>
+                        <p class="text-gray-300 text-sm mb-3">Crispy fries topped with cheese, bacon, and jalapeños</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳380</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="sg-loaded-fries" 
+                                    data-item-name="Loaded Fries" 
+                                    data-item-price="380" 
+                                    data-item-image="https://i.ibb.co/YWDjgJm/french-fries.jpg"
+                                    data-restaurant-id="5" 
+                                    data-restaurant-name="Serial Griller">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="sides">
+                    <img src="https://i.ibb.co/8gR7YLyh/ee92a2c39dce3f0a254778e48ddc4d2c.jpg" alt="Onion Rings" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Beer Battered Onion Rings</h3>
+                        <p class="text-gray-300 text-sm mb-3">Crispy beer-battered onion rings with ranch dip</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳280</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="sg-onion-rings" 
+                                    data-item-name="Beer Battered Onion Rings" 
+                                    data-item-price="280" 
+                                    data-item-image="https://i.ibb.co/g6X4mFz/onion-rings.jpg"
+                                    data-restaurant-id="5" 
+                                    data-restaurant-name="Serial Griller">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="sides">
+                    <img src="https://i.ibb.co/Xxf3dnCM/9a41b042e5524f57071e496adc460183.jpg" alt="Coleslaw" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Homemade Coleslaw</h3>
+                        <p class="text-gray-300 text-sm mb-3">Fresh cabbage and carrots with creamy house dressing</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳180</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="sg-coleslaw" 
+                                    data-item-name="Homemade Coleslaw" 
+                                    data-item-price="180" 
+                                    data-item-image="https://i.ibb.co/nBrTJrH/coleslaw.jpg"
+                                    data-restaurant-id="5" 
+                                    data-restaurant-name="Serial Griller">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Beverages -->
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="beverages">
+                    <img src="https://i.ibb.co/fYmC41d8/34055c8752e3cfc1d8222ff12f815489.jpg" alt="Cola" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Cola (Large)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Ice-cold cola to complement your grilled meal</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳120</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="sg-cola" 
+                                    data-item-name="Cola (Large)" 
+                                    data-item-price="120" 
+                                    data-item-image="https://i.ibb.co/YpjdYWm/cola.jpg"
+                                    data-restaurant-id="5" 
+                                    data-restaurant-name="Serial Griller">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="beverages">
+                    <img src="https://i.ibb.co/G4rrTvFv/6c2dfd2dfdaaa8897780e7651c8585ed.jpg" alt="Lemonade" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Fresh Lemonade</h3>
+                        <p class="text-gray-300 text-sm mb-3">House-made lemonade with fresh mint</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳160</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="sg-lemonade" 
+                                    data-item-name="Fresh Lemonade" 
+                                    data-item-price="160" 
+                                    data-item-image="https://i.ibb.co/ZHbxvtL/lemonade.jpg"
+                                    data-restaurant-id="5" 
+                                    data-restaurant-name="Serial Griller">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script>
+        // Category filtering functionality
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const category = this.dataset.category;
+                
+                // Update active button
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active', 'bg-blue-600'));
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.add('bg-gray-700'));
+                this.classList.add('active', 'bg-blue-600');
+                this.classList.remove('bg-gray-700');
+                
+                // Show/hide items
+                document.querySelectorAll('.menu-item-card').forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                console.log('Add to cart button clicked, isLoggedIn:', isLoggedIn);
+                
+                // Strong authentication check
+                if (!isLoggedIn || isLoggedIn === false || isLoggedIn === 'false') {
+                    console.log('Blocking add to cart - user not authenticated');
+                    showMiniToast('Please login to add items to cart');
+                    showAuthModal('login');
+                    return;
+                }
+                
+                console.log('User authenticated, proceeding with add to cart');
+                
+                const itemId = this.dataset.itemId;
+                const itemName = this.dataset.itemName;
+                const itemPrice = parseInt(this.dataset.itemPrice);
+                const itemImage = this.dataset.itemImage;
+                const restaurantId = parseInt(this.dataset.restaurantId);
+                const restaurantName = this.dataset.restaurantName;
+                
+                const item = {
+                    id: itemId,
+                    name: itemName,
+                    price: itemPrice,
+                    image: itemImage
+                };
+                
+                addItemToCart(item, restaurantId, restaurantName);
+            });
+        });
+    </script>
+{% endblock %}

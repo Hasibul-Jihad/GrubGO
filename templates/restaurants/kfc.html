@@ -1,0 +1,334 @@
+{% extends "base.html" %}
+
+{% block title %}KFC - GrubGo{% endblock %}
+
+{% block content %}
+    <section class="page-header text-white">
+        <div class="container mx-auto px-4 page-header-content">
+            <div class="flex items-center space-x-6">
+                <img src="https://i.ibb.co/sdCvdsc2/kfc.webp" alt="KFC" class="w-24 h-24 rounded-full object-cover">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-2">KFC</h1>
+                    <div class="flex items-center space-x-4 text-lg">
+                        <span class="flex items-center">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            4.2
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-clock mr-1"></i>
+                            25-35 min
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-1"></i>
+                            Nasirabad, Chittagong
+                        </span>
+                    </div>
+                    <p class="text-blue-200 mt-2">American • Fried Chicken</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-8">
+        <div class="container mx-auto px-4">
+            <!-- Menu Categories -->
+            <div class="mb-8">
+                <div class="flex space-x-4 overflow-x-auto pb-2">
+                    <button class="category-btn active px-6 py-2 bg-blue-600 text-white rounded-full whitespace-nowrap" data-category="all">All Items</button>
+                    <button class="category-btn px-6 py-2 bg-gray-700 text-white rounded-full whitespace-nowrap hover:bg-blue-600" data-category="chicken">Chicken</button>
+                    <button class="category-btn px-6 py-2 bg-gray-700 text-white rounded-full whitespace-nowrap hover:bg-blue-600" data-category="burgers">Burgers</button>
+                    <button class="category-btn px-6 py-2 bg-gray-700 text-white rounded-full whitespace-nowrap hover:bg-blue-600" data-category="buckets">Buckets</button>
+                    <button class="category-btn px-6 py-2 bg-gray-700 text-white rounded-full whitespace-nowrap hover:bg-blue-600" data-category="sides">Sides</button>
+                    <button class="category-btn px-6 py-2 bg-gray-700 text-white rounded-full whitespace-nowrap hover:bg-blue-600" data-category="beverages">Beverages</button>
+                </div>
+            </div>
+
+            <!-- Menu Items -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Chicken -->
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="chicken">
+                    <img src="https://i.ibb.co/Z1wjStcQ/e932850d15cbeafffbd94dc6bd20e9f6.jpg" alt="Original Recipe Chicken" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Original Recipe Chicken (2 pcs)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Colonel's original recipe with 11 herbs and spices</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳380</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="kfc-original-recipe" 
+                                    data-item-name="Original Recipe Chicken (2 pcs)" 
+                                    data-item-price="380" 
+                                    data-item-image="https://i.ibb.co/HF9rCzK/original-recipe.jpg"
+                                    data-restaurant-id="3" 
+                                    data-restaurant-name="KFC">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="chicken">
+                    <img src="https://i.ibb.co/0pYyVkzb/ef921c9bff76b79a979ea1f2e9a48208.jpg" alt="Hot Wings" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Hot Wings (6 pcs)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Spicy chicken wings with fiery hot sauce</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳480</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="kfc-hot-wings" 
+                                    data-item-name="Hot Wings (6 pcs)" 
+                                    data-item-price="480" 
+                                    data-item-image="https://i.ibb.co/PmFnqJd/hot-wings.jpg"
+                                    data-restaurant-id="3" 
+                                    data-restaurant-name="KFC">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="chicken">
+                    <img src="https://i.ibb.co/Tx8ZDCHk/5e3346b46e58320cf234884924910290.jpg" alt="Popcorn Chicken" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Popcorn Chicken (Large)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Bite-sized pieces of tender chicken with signature seasoning</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳420</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="kfc-popcorn-chicken" 
+                                    data-item-name="Popcorn Chicken (Large)" 
+                                    data-item-price="420" 
+                                    data-item-image="https://i.ibb.co/gT7FrLJ/popcorn-chicken.jpg"
+                                    data-restaurant-id="3" 
+                                    data-restaurant-name="KFC">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Burgers -->
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="burgers">
+                    <img src="https://i.ibb.co/k23yhGWs/662f486cec4da9c25c6802664df7cd9e.jpg" alt="Zinger Burger" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Zinger Burger</h3>
+                        <p class="text-gray-300 text-sm mb-3">Spicy chicken fillet with lettuce and spicy mayo</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳520</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="kfc-zinger-burger" 
+                                    data-item-name="Zinger Burger" 
+                                    data-item-price="520" 
+                                    data-item-image="https://i.ibb.co/J7ZnLYm/zinger-burger.jpg"
+                                    data-restaurant-id="3" 
+                                    data-restaurant-name="KFC">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="burgers">
+                    <img src="https://i.ibb.co/DDr4QQJH/00ed390bb97eef0ec52bda0665badd65.jpg" alt="Colonel Burger" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Colonel Burger</h3>
+                        <p class="text-gray-300 text-sm mb-3">Original recipe chicken fillet with lettuce, tomato, and mayo</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳450</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="kfc-colonel-burger" 
+                                    data-item-name="Colonel Burger" 
+                                    data-item-price="450" 
+                                    data-item-image="https://i.ibb.co/g3qHcPq/colonel-burger.jpg"
+                                    data-restaurant-id="3" 
+                                    data-restaurant-name="KFC">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buckets -->
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="buckets">
+                    <img src="https://i.ibb.co/mVV0Z3Gk/pexels-huzaifabukhari-16845748.jpg" alt="Family Bucket" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Family Bucket (8 pcs)</h3>
+                        <p class="text-gray-300 text-sm mb-3">8 pieces of original recipe chicken with large coleslaw and fries</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳1890</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="kfc-family-bucket" 
+                                    data-item-name="Family Bucket (8 pcs)" 
+                                    data-item-price="1890" 
+                                    data-item-image="https://i.ibb.co/1qBqBQJ/family-bucket.jpg"
+                                    data-restaurant-id="3" 
+                                    data-restaurant-name="KFC">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="buckets">
+                    <img src="https://i.ibb.co/1G1ZYync/cccd8ac224334ef68d962eb1cf891fd1.jpg" alt="Bargain Bucket" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Bargain Bucket (6 pcs)</h3>
+                        <p class="text-gray-300 text-sm mb-3">6 pieces of original recipe chicken at a great price</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳1290</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="kfc-bargain-bucket" 
+                                    data-item-name="Bargain Bucket (6 pcs)" 
+                                    data-item-price="1290" 
+                                    data-item-image="https://i.ibb.co/TmGrPHJ/bargain-bucket.jpg"
+                                    data-restaurant-id="3" 
+                                    data-restaurant-name="KFC">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sides -->
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="sides">
+                    <img src="https://i.ibb.co/kVgtvwZ0/d8c89bae5efb9c9feb4c6599b9422c26.jpg" alt="French Fries" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">French Fries (Large)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Crispy golden fries with signature seasoning</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳180</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="kfc-french-fries" 
+                                    data-item-name="French Fries (Large)" 
+                                    data-item-price="180" 
+                                    data-item-image="https://i.ibb.co/YWDjgJm/french-fries.jpg"
+                                    data-restaurant-id="3" 
+                                    data-restaurant-name="KFC">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="sides">
+                    <img src="https://i.ibb.co/WNgs4QGY/8c501a058dbd0776544237b5852c0ac7.jpg" alt="Coleslaw" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Coleslaw (Large)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Fresh cabbage and carrots with creamy dressing</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳150</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="kfc-coleslaw" 
+                                    data-item-name="Coleslaw (Large)" 
+                                    data-item-price="150" 
+                                    data-item-image="https://i.ibb.co/nBrTJrH/coleslaw.jpg"
+                                    data-restaurant-id="3" 
+                                    data-restaurant-name="KFC">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Beverages -->
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="beverages">
+                    <img src="https://i.ibb.co/21mbKnm3/9546add936ba52d5fb180952b18f8157.jpg" alt="Cola" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Cola (Large)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Ice-cold cola to complement your meal</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳120</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="kfc-cola" 
+                                    data-item-name="Cola (Large)" 
+                                    data-item-price="120" 
+                                    data-item-image="https://i.ibb.co/YpjdYWm/cola.jpg"
+                                    data-restaurant-id="3" 
+                                    data-restaurant-name="KFC">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="beverages">
+                    <img src="https://i.ibb.co/jPg8xMdF/1afa60c9947b4cba192c1217b4d34919.jpg" alt="Orange Juice" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Fresh Orange Juice</h3>
+                        <p class="text-gray-300 text-sm mb-3">Freshly squeezed orange juice</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳180</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="kfc-orange-juice" 
+                                    data-item-name="Fresh Orange Juice" 
+                                    data-item-price="180" 
+                                    data-item-image="https://i.ibb.co/XJZrpBJ/orange-juice.jpg"
+                                    data-restaurant-id="3" 
+                                    data-restaurant-name="KFC">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script>
+        // Category filtering functionality
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const category = this.dataset.category;
+                
+                // Update active button
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active', 'bg-blue-600'));
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.add('bg-gray-700'));
+                this.classList.add('active', 'bg-blue-600');
+                this.classList.remove('bg-gray-700');
+                
+                // Show/hide items
+                document.querySelectorAll('.menu-item-card').forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                console.log('Add to cart button clicked, isLoggedIn:', isLoggedIn);
+                
+                // Strong authentication check
+                if (!isLoggedIn || isLoggedIn === false || isLoggedIn === 'false') {
+                    console.log('Blocking add to cart - user not authenticated');
+                    showMiniToast('Please login to add items to cart');
+                    showAuthModal('login');
+                    return;
+                }
+                
+                console.log('User authenticated, proceeding with add to cart');
+                
+                const itemId = this.dataset.itemId;
+                const itemName = this.dataset.itemName;
+                const itemPrice = parseInt(this.dataset.itemPrice);
+                const itemImage = this.dataset.itemImage;
+                const restaurantId = parseInt(this.dataset.restaurantId);
+                const restaurantName = this.dataset.restaurantName;
+                
+                const item = {
+                    id: itemId,
+                    name: itemName,
+                    price: itemPrice,
+                    image: itemImage
+                };
+                
+                addItemToCart(item, restaurantId, restaurantName);
+            });
+        });
+    </script>
+{% endblock %}

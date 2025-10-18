@@ -1,0 +1,455 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - GrubGo{% endblock %}
+
+{% block content %}
+<section class="min-h-screen bg-gradient-to-br from-gray-900 to-blue-900 py-8">
+    <div class="container mx-auto px-4">
+        <!-- Admin Header -->
+        <div class="bg-gray-800 rounded-lg shadow-xl p-6 mb-6 border border-gray-700">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-bold text-white">
+                        <i class="fas fa-shield-alt text-blue-400 mr-3"></i>Admin Dashboard
+                    </h1>
+                    <p class="text-gray-300 mt-1">Manage users, orders, and system settings</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="bg-blue-900 text-blue-200 px-3 py-1 rounded-full text-sm font-medium">
+                        {{ current_user.role.title() }}
+                    </span>
+                    <span class="text-gray-500">|</span>
+                    <span class="text-sm text-gray-300">{{ current_user.username }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-gray-800 rounded-lg shadow-xl p-6 border border-gray-700">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Total Users</p>
+                        <p class="text-2xl font-bold text-white" id="total-users">{{ stats.total_users }}</p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-900 rounded-full flex items-center justify-center">
+                        <i class="fas fa-users text-blue-400 text-xl"></i>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <span class="text-green-400 text-sm">+{{ stats.new_users_today }} today</span>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 rounded-lg shadow-xl p-6 border border-gray-700">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Active Orders</p>
+                        <p class="text-2xl font-bold text-white" id="active-orders">{{ stats.active_orders }}</p>
+                    </div>
+                    <div class="w-12 h-12 bg-green-900 rounded-full flex items-center justify-center">
+                        <i class="fas fa-shopping-cart text-green-400 text-xl"></i>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <span class="text-blue-400 text-sm">{{ stats.orders_today }} today</span>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 rounded-lg shadow-xl p-6 border border-gray-700">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Revenue Today</p>
+                        <p class="text-2xl font-bold text-white">৳{{ "%.0f"|format(stats.revenue_today) }}</p>
+                    </div>
+                    <div class="w-12 h-12 bg-yellow-900 rounded-full flex items-center justify-center">
+                        <i class="fas fa-dollar-sign text-yellow-400 text-xl"></i>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <span class="text-green-400 text-sm">{{ "+%.1f"|format(stats.revenue_growth) }}% vs yesterday</span>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 rounded-lg shadow-xl p-6 border border-gray-700">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-400 text-sm">Contact Messages</p>
+                        <p class="text-2xl font-bold text-white">{{ stats.unread_messages }}</p>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-900 rounded-full flex items-center justify-center">
+                        <i class="fas fa-envelope text-purple-400 text-xl"></i>
+                    </div>
+                </div>
+                <div class="mt-2">
+                    <span class="text-blue-400 text-sm">{{ stats.messages_today }} new today</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="bg-gray-800 rounded-lg shadow-xl mb-6 border border-gray-700">
+            <div class="border-b border-gray-600">
+                <nav class="flex space-x-8 px-6" aria-label="Tabs">
+                    <button class="admin-tab-btn active py-4 px-1 border-b-2 border-blue-400 font-medium text-sm text-blue-400" data-tab="users">
+                        <i class="fas fa-users mr-2"></i>User Management
+                    </button>
+                    <button class="admin-tab-btn py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-400 hover:text-gray-300" data-tab="orders">
+                        <i class="fas fa-shopping-bag mr-2"></i>Orders
+                    </button>
+                    <button class="admin-tab-btn py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-400 hover:text-gray-300" data-tab="restaurants">
+                        <i class="fas fa-store mr-2"></i>Restaurants
+                    </button>
+                    <button class="admin-tab-btn py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-400 hover:text-gray-300" data-tab="messages">
+                        <i class="fas fa-envelope mr-2"></i>Messages
+                        <span id="unread-messages-badge" class="hidden ml-1 bg-red-500 text-white text-xs px-2 py-1 rounded-full">0</span>
+                    </button>
+                    <button class="admin-tab-btn py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-400 hover:text-gray-300" data-tab="analytics">
+                        <i class="fas fa-chart-line mr-2"></i>Analytics
+                    </button>
+                    <button class="admin-tab-btn py-4 px-1 border-b-2 border-transparent font-medium text-sm text-gray-400 hover:text-gray-300" data-tab="settings">
+                        <i class="fas fa-cog mr-2"></i>Settings
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="admin-content">
+            <!-- Users Tab -->
+            <div id="users-tab" class="admin-tab-content active">
+                <div class="bg-gray-800 rounded-lg shadow-xl p-6 border border-gray-700">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-bold text-white">User Management</h2>
+                    </div>
+
+                    <!-- User Filters -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Search Users</label>
+                            <input type="text" id="user-search" placeholder="Search by name, email..." 
+                                   class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Role</label>
+                            <select id="role-filter" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                <option value="">All Roles</option>
+                                <option value="customer">Customer</option>
+                                <option value="admin">Admin</option>
+                                <option value="super_admin">Super Admin</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Status</label>
+                            <select id="status-filter" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                <option value="">All Statuses</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="verified">Verified</option>
+                                <option value="unverified">Unverified</option>
+                            </select>
+                        </div>
+                        <div class="flex items-end">
+                            <button id="apply-filters" class="w-full bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition">
+                                <i class="fas fa-filter mr-2"></i>Apply Filters
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Users Table -->
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-600" id="users-table">
+                            <thead class="bg-gray-700">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">User</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Contact</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Role</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Joined</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Orders</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Revenue</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-tbody" class="bg-gray-800 divide-y divide-gray-600">
+                                <!-- User rows will be populated by JavaScript -->
+                                <tr>
+                                    <td colspan="8" class="px-6 py-4 text-center">
+                                        <i class="fas fa-spinner fa-spin text-blue-400 text-xl"></i>
+                                        <p class="text-gray-400 mt-2">Loading users...</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="flex items-center justify-between mt-6">
+                        <div class="text-sm text-gray-300">
+                            Showing <span id="users-start">1</span> to <span id="users-end">10</span> of <span id="users-total">0</span> users
+                        </div>
+                        <div class="flex space-x-2" id="users-pagination">
+                            <!-- Pagination buttons will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other tabs content (placeholder for now) -->
+            <div id="orders-tab" class="admin-tab-content">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Order Management</h2>
+                    <p class="text-gray-600">Order management interface coming soon...</p>
+                </div>
+            </div>
+
+            <div id="restaurants-tab" class="admin-tab-content">
+                <div class="bg-gray-800 rounded-lg shadow-xl p-6 border border-gray-700">
+                    <h2 class="text-xl font-bold text-white mb-4">Restaurant Management</h2>
+                    <p class="text-gray-400">Restaurant management interface coming soon...</p>
+                </div>
+            </div>
+
+            <!-- Messages Tab -->
+            <div id="messages-tab" class="admin-tab-content">
+                <div class="bg-gray-800 rounded-lg shadow-xl p-6 border border-gray-700">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-bold text-white">Contact Messages</h2>
+                        <div class="flex space-x-3">
+                            <button id="refresh-messages-btn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                                <i class="fas fa-sync-alt mr-2"></i>Refresh
+                            </button>
+                            <button id="mark-all-read-btn" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">
+                                <i class="fas fa-check-double mr-2"></i>Mark All Read
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Message Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-gray-700 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm">Total Messages</p>
+                                    <p class="text-2xl font-bold text-white" id="total-messages-count">0</p>
+                                </div>
+                                <div class="w-10 h-10 bg-blue-900 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-envelope text-blue-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-700 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm">Unread Messages</p>
+                                    <p class="text-2xl font-bold text-white" id="unread-messages-count">0</p>
+                                </div>
+                                <div class="w-10 h-10 bg-red-900 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-envelope-open text-red-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-700 rounded-lg p-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-400 text-sm">Replied Messages</p>
+                                    <p class="text-2xl font-bold text-white" id="replied-messages-count">0</p>
+                                </div>
+                                <div class="w-10 h-10 bg-green-900 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-reply text-green-400"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Message Filters -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Status Filter</label>
+                            <select id="message-status-filter" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                <option value="">All Messages</option>
+                                <option value="unread">Unread</option>
+                                <option value="read">Read</option>
+                                <option value="replied">Replied</option>
+                            </select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-medium text-gray-300 mb-1">Search Messages</label>
+                            <input type="text" id="message-search" placeholder="Search by name, email, or subject..." 
+                                   class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+
+                    <!-- Messages Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full bg-gray-700 rounded-lg">
+                            <thead class="bg-gray-600">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Sender</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Subject</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Date</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Status</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="messages-table-body" class="divide-y divide-gray-600">
+                                <!-- Messages will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div id="messages-pagination" class="flex justify-between items-center mt-6">
+                        <!-- Pagination will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="analytics-tab" class="admin-tab-content">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">Analytics & Reports</h2>
+                    <p class="text-gray-600">Analytics dashboard coming soon...</p>
+                </div>
+            </div>
+
+            <div id="settings-tab" class="admin-tab-content">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4">System Settings</h2>
+                    <p class="text-gray-600">System settings interface coming soon...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- User Details Modal -->
+<div id="user-details-modal" class="modal-overlay">
+    <div class="modal-container max-w-4xl">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-white">User Details</h2>
+                <button id="close-user-details-modal" class="close-btn text-2xl">&times;</button>
+            </div>
+            
+            <div id="user-details-content">
+                <!-- User details will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit User Modal -->
+<div id="edit-user-modal" class="modal-overlay">
+    <div class="modal-container max-w-2xl">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-white">Edit User</h2>
+                <button id="close-edit-user-modal" class="close-btn text-2xl">&times;</button>
+            </div>
+            
+            <form id="edit-user-form">
+                <!-- Edit user form will be populated by JavaScript -->
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- User Orders Modal -->
+<div id="user-orders-modal" class="modal-overlay">
+    <div class="modal-container max-w-4xl">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-white">User Orders</h2>
+                <button id="close-user-orders-modal" class="close-btn text-2xl">&times;</button>
+            </div>
+            
+            <div id="user-orders-content">
+                <!-- User orders will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Message Details Modal -->
+<div id="message-details-modal" class="modal-overlay">
+    <div class="modal-container max-w-4xl">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-white">Message Details</h2>
+                <button id="close-message-details-modal" class="close-btn text-2xl">&times;</button>
+            </div>
+            
+            <div id="message-details-content">
+                <!-- Message details will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script>
+        // Set global variable for current user ID
+        window.CURRENT_USER_ID = {{ current_user.id }};
+    </script>
+    <script src="{{ url_for('static', filename='js/pages/admin_dashboard.js') }}"></script>
+
+<style>
+.admin-tab-content {
+    display: none;
+}
+.admin-tab-content.active {
+    display: block;
+}
+.admin-tab-btn.active {
+    border-color: #60a5fa !important;
+    color: #60a5fa !important;
+}
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-overlay.active {
+    display: flex;
+}
+.modal-container {
+    background: linear-gradient(135deg, #121e33, #07101f);
+    border-radius: 12px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: 20px;
+    border: 1px solid #192133;
+}
+.modal-container::-webkit-scrollbar {
+    width: 6px;
+}
+.modal-container::-webkit-scrollbar-track {
+    background: #121e33;
+    border-radius: 10px;
+}
+.modal-container::-webkit-scrollbar-thumb {
+    background: #192133;
+    border-radius: 10px;
+}
+.close-btn {
+    color: #38d9a9;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.close-btn:hover {
+    color: #ffffff;
+    transform: rotate(90deg);
+}
+</style>
+{% endblock %}

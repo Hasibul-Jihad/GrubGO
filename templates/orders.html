@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block title %}My Orders - GrubGo{% endblock %}
+
+{% block content %}
+<section class="min-h-screen bg-gradient-to-br from-gray-900 to-blue-900 py-8">
+    <div class="container mx-auto px-4">
+        <div class="bg-gray-800 rounded-lg shadow-xl p-6 mb-6 border border-gray-700">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold text-white">
+                        <i class="fas fa-shopping-bag text-blue-400 mr-3"></i>My Orders
+                    </h1>
+                    <p class="text-gray-300 mt-1">Track and manage your food orders</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <a href="{{ url_for('profile') }}" class="text-blue-400 hover:text-blue-300">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Profile
+                    </a>
+                    <a href="{{ url_for('addresses') }}" class="text-green-400 hover:text-green-300">
+                        <i class="fas fa-map-marker-alt mr-2"></i>Addresses
+                    </a>
+                    <a href="{{ url_for('restaurants') }}" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                        <i class="fas fa-plus mr-2"></i>New Order
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+            <div class="bg-gray-800 rounded-lg shadow-xl p-6 text-center border border-gray-700">
+                <div class="w-12 h-12 bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-shopping-cart text-blue-400 text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white">{{ orders|length }}</h3>
+                <p class="text-gray-400">Total Orders</p>
+            </div>
+            
+            <div class="bg-gray-800 rounded-lg shadow-xl p-6 text-center border border-gray-700">
+                <div class="w-12 h-12 bg-yellow-900 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-clock text-yellow-400 text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white">{{ orders|selectattr('status', 'in', ['pending', 'confirmed', 'preparing', 'ready', 'out_for_delivery'])|list|length }}</h3>
+                <p class="text-gray-400">In Progress</p>
+            </div>
+            
+            <div class="bg-gray-800 rounded-lg shadow-xl p-6 text-center border border-gray-700">
+                <div class="w-12 h-12 bg-green-900 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white">{{ orders|selectattr('status', 'equalto', 'delivered')|list|length }}</h3>
+                <p class="text-gray-400">Delivered</p>
+            </div>
+            
+            <div class="bg-gray-800 rounded-lg shadow-xl p-6 text-center border border-gray-700">
+                <div class="w-12 h-12 bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-dollar-sign text-purple-400 text-xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white">৳{{ "%.0f"|format(orders|selectattr('status', 'in', ['confirmed', 'preparing', 'ready', 'out_for_delivery', 'delivered'])|map(attribute='total_amount')|sum) }}</h3>
+                <p class="text-gray-400">Total Spent</p>
+            </div>
+        </div>
+
+        <div class="bg-gray-800 rounded-lg shadow-xl p-6 mb-6 border border-gray-700">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Filter by Status</label>
+                    <select id="status-filter" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <option value="">All Orders</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="preparing">Preparing</option>
+                        <option value="ready">Ready</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Date Range</label>
+                    <select id="date-filter" class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <option value="">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="quarter">Last 3 Months</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Search Orders</label>
+                    <input type="text" id="search-orders" placeholder="Search by restaurant or order #..." 
+                           class="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div class="flex items-end">
+                    <button id="apply-order-filters" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                        <i class="fas fa-filter mr-2"></i>Apply Filters
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-4" id="orders-container">
+            {% if orders %}
+                {% for order in orders %}
+                <div class="bg-gray-800 rounded-lg shadow-xl p-6 order-card border border-gray-700" 
+                     data-order-id="{{ order.id }}"
+                     data-status="{{ order.status }}" 
+                     data-date="{{ order.created_at.strftime('%Y-%m-%d') if order.created_at else '' }}" 
+                     data-restaurant="{{ order.restaurant.name.lower() if order.restaurant and order.restaurant.name else '' }}" 
+                     data-order-number="{{ order.order_number.lower() if order.order_number else '' }}"> 
+                    
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <div class="flex items-center space-x-3 mb-2">
+                                <h3 class="text-lg font-semibold text-white">#{{ order.order_number if order.order_number else 'N/A' }}</h3> 
+                                <span class="inline-block px-3 py-1 text-sm rounded-full
+                                    {% if order.status == 'delivered' %}bg-green-900 text-green-200
+                                    {% elif order.status == 'preparing' %}bg-yellow-900 text-yellow-200
+                                    {% elif order.status == 'confirmed' %}bg-blue-900 text-blue-200
+                                    {% elif order.status == 'ready' %}bg-purple-900 text-purple-200
+                                    {% elif order.status == 'cancelled' %}bg-red-900 text-red-200
+                                    {% else %}bg-gray-700 text-gray-200{% endif %}">
+                                    {{ order.status.title() if order.status else 'Unknown' }}
+                                </span>
+                            </div>
+                            <p class="text-blue-400 font-medium">{{ order.restaurant.name if order.restaurant and order.restaurant.name else 'Unknown Restaurant' }}</p> 
+                            <p class="text-sm text-gray-500">{{ order.created_at.strftime('%B %d, %Y at %I:%M %p') if order.created_at else 'N/A' }}</p> 
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold text-white">৳{{ "%.2f"|format(order.total_amount) }}</p>
+                            <p class="text-sm text-gray-400">{{ order.order_items|length }} item{{ 's' if order.order_items|length != 1 else '' }}</p>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-600 pt-4 mb-4">
+                        <h4 class="font-medium text-white mb-3">Order Items</h4>
+                        <div class="space-y-2">
+                            {% for item in order.order_items %}
+                            <div class="flex justify-between items-center py-2 border-b border-gray-600 last:border-b-0">
+                                <div class="flex items-center space-x-3">
+                                    <span class="w-8 h-8 bg-blue-900 text-blue-200 rounded-full flex items-center justify-center text-sm font-medium">
+                                        {{ item.quantity }}
+                                    </span>
+                                    <div>
+                                        <p class="font-medium text-white">{{ item.menu_item.name if item.menu_item and item.menu_item.name else 'Deleted Item' }}</p> 
+                                        {% if item.menu_item and item.menu_item.description %} 
+                                        <p class="text-sm text-gray-400">{{ item.menu_item.description[:50] }}...</p>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <p class="font-medium text-white">৳{{ "%.2f"|format(item.price * item.quantity) }}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-600 pt-4 mb-4">
+                        <div class="flex justify-between text-sm text-gray-400 mb-1">
+                            <span>Subtotal:</span>
+                            <span>৳{{ "%.2f"|format(order.total_amount - order.delivery_fee) }}</span>
+                        </div>
+                        <div class="flex justify-between text-sm text-gray-400 mb-2">
+                            <span>Delivery Fee:</span>
+                            <span>৳{{ "%.2f"|format(order.delivery_fee) }}</span>
+                        </div>
+                        <div class="flex justify-between font-bold text-white">
+                            <span>Total:</span>
+                            <span>৳{{ "%.2f"|format(order.total_amount) }}</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-600 pt-4 mb-4">
+                        <h4 class="font-medium text-white mb-2">
+                            <i class="fas fa-map-marker-alt text-red-400 mr-2"></i>Delivery Address
+                        </h4>
+                        <p class="text-gray-300">{{ order.delivery_address if order.delivery_address else 'N/A' }}</p> 
+                        {% if order.phone %}
+                        <p class="text-sm text-gray-400 mt-1">
+                            <i class="fas fa-phone mr-1"></i>{{ order.phone }}
+                        </p>
+                        {% endif %}
+                        {% if order.notes %}
+                        <p class="text-sm text-gray-400 mt-2">
+                            <i class="fas fa-sticky-note mr-1"></i>Note: {{ order.notes }}
+                        </p>
+                        {% endif %}
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        {% if order.status in ['pending', 'confirmed'] %}
+                        <button onclick="cancelOrder('{{ order.id }}')" 
+                                class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition text-sm">
+                            <i class="fas fa-times mr-2"></i>Cancel Order
+                        </button>
+                        {% endif %}
+                        
+                        {% if order.status == 'delivered' %}
+                        <button onclick="reorder('{{ order.id }}')" 
+                                class="bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition text-sm">
+                            <i class="fas fa-redo mr-2"></i>Reorder
+                        </button>
+                        <button onclick="rateOrder('{{ order.id }}')" 
+                                class="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition text-sm">
+                            <i class="fas fa-star mr-2"></i>Rate Order
+                        </button>
+                        {% endif %}
+                        
+                        <button onclick="viewOrderDetails('{{ order.id }}')" 
+                                class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition text-sm">
+                            <i class="fas fa-{% if order.status == 'delivered' %}receipt{% else %}eye{% endif %} mr-2"></i>{% if order.status == 'delivered' %}View Receipt{% else %}View Details{% endif %}
+                        </button>
+                        
+                        {% if order.status in ['confirmed', 'preparing', 'ready', 'out_for_delivery'] %}
+                        <button onclick="trackOrder('{{ order.id }}')" 
+                                class="bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 transition text-sm">
+                            <i class="fas fa-truck mr-2"></i>Track Order
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="bg-gray-800 rounded-lg shadow-xl p-12 text-center border border-gray-700">
+                    <i class="fas fa-shopping-bag text-gray-600 text-6xl mb-4"></i>
+                    <h3 class="text-xl font-medium text-gray-400 mb-2">No Orders Yet</h3>
+                    <p class="text-gray-500 mb-6">Start ordering from your favorite restaurants!</p>
+                    <a href="{{ url_for('restaurants') }}" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition">
+                        <i class="fas fa-utensils mr-2"></i>Browse Restaurants
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+
+        <div id="no-results" class="bg-gray-800 rounded-lg shadow-xl p-12 text-center border border-gray-700 hidden">
+            <i class="fas fa-search text-gray-600 text-6xl mb-4"></i>
+            <h3 class="text-xl font-medium text-gray-400 mb-2">No Orders Found</h3>
+            <p class="text-gray-500">Try adjusting your filters or search terms.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{{ url_for('static', filename='js/pages/orders.js') }}"></script>
+{% endblock %}

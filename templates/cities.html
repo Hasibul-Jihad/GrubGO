@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Cities We Serve - GrubGo{% endblock %}
+
+{% block content %}
+    <section class="page-header text-white cities-header" id="cities-page-content">
+        <div class="floating-pins">
+            <div class="floating-pin" style="left: 10%; animation-delay: 0s;">📍</div>
+            <div class="floating-pin" style="left: 20%; animation-delay: 3s;">🗺️</div>
+            <div class="floating-pin" style="left: 30%; animation-delay: 6s;">📍</div>
+            <div class="floating-pin" style="left: 40%; animation-delay: 9s;">🏙️</div>
+            <div class="floating-pin" style="left: 50%; animation-delay: 12s;">📍</div>
+            <div class="floating-pin" style="left: 60%; animation-delay: 15s;">🗺️</div>
+            <div class="floating-pin" style="left: 70%; animation-delay: 18s;">📍</div>
+            <div class="floating-pin" style="left: 80%; animation-delay: 21s;">🏙️</div>
+        </div>
+        
+        <div class="container mx-auto px-4 page-header-content">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">
+                    Cities We 
+                    <span class="bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent">Serve</span>
+                </h1>
+                <p class="text-xl mb-6">Delivering delicious food across Bangladesh</p>
+                
+                <div class="max-w-md mx-auto mb-8">
+                    <div class="relative">
+                        <input type="text" id="search-input" class="search-box w-full pl-12" placeholder="Search for your city...">
+                        <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-white opacity-70"></i>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                    <div class="stats-card">
+                        <div class="stats-number" id="total-cities">0+</div>
+                        <div class="text-sm text-blue-200">Cities</div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stats-number">8</div>
+                        <div class="text-sm text-blue-200">Divisions</div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stats-number">2000+</div>
+                        <div class="text-sm text-blue-200">Restaurants</div>
+                    </div>
+                    <div class="stats-card">
+                        <div class="stats-number">24/7</div>
+                        <div class="text-sm text-blue-200">Service</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8">Popular Cities</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6" id="popular-cities">
+                </div>
+        </div>
+    </section>
+
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-8">All Cities by Division</h2>
+            
+            <div id="search-results" class="hidden mb-8">
+                <h3 class="text-xl font-bold mb-4">Search Results</h3>
+                <div id="search-results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+            
+            <div id="divisions-container">
+                </div>
+            
+            
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{{ url_for('static', filename='js/pages/cities.js') }}"></script>
+{% endblock %}

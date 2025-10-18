@@ -1,0 +1,324 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile - GrubGo{% endblock %}
+
+{% block content %}
+<section class="min-h-screen bg-gradient-to-br from-gray-900 to-blue-900 py-8">
+    <div class="container mx-auto px-4">
+        <div class="max-w-2xl mx-auto">
+            <!-- Header -->
+            <div class="bg-gray-800 rounded-lg shadow-xl p-6 mb-6 border border-gray-700">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">Edit Profile</h1>
+                        <p class="text-gray-300">Update your account information</p>
+                    </div>
+                    <a href="{{ url_for('profile') }}" class="text-blue-400 hover:text-blue-300">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Profile
+                    </a>
+                </div>
+            </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="mb-4 p-4 rounded-lg {% if category == 'error' %}bg-red-900 text-red-200 border border-red-700{% else %}bg-green-900 text-green-200 border border-green-700{% endif %}">
+                            <i class="fas {% if category == 'error' %}fa-exclamation-circle{% else %}fa-check-circle{% endif %} mr-2"></i>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <!-- Profile Form -->
+            <div class="bg-gray-800 rounded-lg shadow-xl p-6 border border-gray-700">
+                <form method="POST" class="space-y-6">
+                    {{ form.hidden_tag() }}
+                    
+                    <!-- Username Field -->
+                    <div>
+                        {{ form.username.label(class="block text-gray-300 font-medium mb-2") }}
+                        {{ form.username(class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition") }}
+                        {% if form.username.errors %}
+                            <div class="text-red-400 text-sm mt-1">
+                                {% for error in form.username.errors %}
+                                    <p><i class="fas fa-exclamation-triangle mr-1"></i>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <p class="text-gray-500 text-sm mt-1">Your unique username visible to others</p>
+                    </div>
+
+                    <!-- Phone Field -->
+                    <div>
+                        {{ form.phone.label(class="block text-gray-300 font-medium mb-2") }}
+                        <div class="relative">
+                            <span class="absolute left-3 top-3 text-gray-400">
+                                <i class="fas fa-phone"></i>
+                            </span>
+                            {{ form.phone(class="w-full pl-10 pr-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition", placeholder="Enter your phone number") }}
+                        </div>
+                        {% if form.phone.errors %}
+                            <div class="text-red-400 text-sm mt-1">
+                                {% for error in form.phone.errors %}
+                                    <p><i class="fas fa-exclamation-triangle mr-1"></i>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <p class="text-gray-500 text-sm mt-1">We'll use this for order updates</p>
+                    </div>
+
+                    <!-- City Field -->
+                    <div>
+                        {{ form.city.label(class="block text-gray-300 font-medium mb-2") }}
+                        <div class="relative">
+                            <span class="absolute left-3 top-3 text-gray-400">
+                                <i class="fas fa-city"></i>
+                            </span>
+                            {{ form.city(class="w-full pl-10 pr-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition", placeholder="Enter your city") }}
+                        </div>
+                        {% if form.city.errors %}
+                            <div class="text-red-400 text-sm mt-1">
+                                {% for error in form.city.errors %}
+                                    <p><i class="fas fa-exclamation-triangle mr-1"></i>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <p class="text-gray-500 text-sm mt-1">Help us find restaurants near you</p>
+                    </div>
+
+                    <!-- Address Field -->
+                    <div>
+                        {{ form.address.label(class="block text-gray-300 font-medium mb-2") }}
+                        <div class="relative">
+                            <span class="absolute left-3 top-3 text-gray-400">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </span>
+                            {{ form.address(class="w-full pl-10 pr-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition resize-none", rows="3", placeholder="Enter your complete address") }}
+                        </div>
+                        {% if form.address.errors %}
+                            <div class="text-red-400 text-sm mt-1">
+                                {% for error in form.address.errors %}
+                                    <p><i class="fas fa-exclamation-triangle mr-1"></i>{{ error }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        <p class="text-gray-500 text-sm mt-1">Your default delivery address</p>
+                    </div>
+
+                    <!-- Current Email Display (Non-editable) -->
+                    <div>
+                        <label class="block text-gray-300 font-medium mb-2">Email Address</label>
+                        <div class="w-full px-4 py-3 bg-gray-600 border border-gray-500 rounded-lg text-gray-300">
+                            <i class="fas fa-envelope mr-2"></i>{{ current_user.email }}
+                        </div>
+                        <p class="text-gray-500 text-sm mt-1">Email cannot be changed. Contact support if needed.</p>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-600">
+                        {{ form.submit(class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition font-medium") }}
+                        
+                        <a href="{{ url_for('profile') }}" class="text-center bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 transition font-medium">
+                            Cancel
+                        </a>
+                        
+                        <button type="button" id="change-password-btn" class="text-center bg-yellow-600 text-white px-6 py-3 rounded-lg hover:bg-yellow-700 transition font-medium">
+                            <i class="fas fa-key mr-2"></i>Change Password
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Account Danger Zone -->
+            <div class="bg-gray-800 rounded-lg shadow-xl p-6 mt-6 border-l-4 border-red-500 border border-gray-700">
+                <h3 class="text-lg font-bold text-red-400 mb-2">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>Danger Zone
+                </h3>
+                <p class="text-gray-300 mb-4">Permanent actions that cannot be undone</p>
+                
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="deactivate-account-btn" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition text-sm">
+                        <i class="fas fa-user-slash mr-2"></i>Deactivate Account
+                    </button>
+                    
+                    <button id="delete-account-btn" class="bg-red-700 text-white px-4 py-2 rounded-lg hover:bg-red-800 transition text-sm">
+                        <i class="fas fa-trash mr-2"></i>Delete Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Change Password Modal -->
+<div id="password-modal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-white">Change Password</h2>
+                <button id="close-password-modal" class="close-btn text-2xl">&times;</button>
+            </div>
+            
+            <form id="change-password-form">
+                <div class="space-y-4">
+                    <div>
+                        <label for="current-password" class="block text-blue-200 font-medium mb-2">Current Password</label>
+                        <input type="password" id="current-password" name="current_password" required 
+                               class="w-full p-3 rounded-lg bg-white/20 text-white placeholder-blue-200 border border-blue-300 focus:border-blue-500 focus:outline-none" 
+                               placeholder="Enter your current password">
+                    </div>
+
+                    <div>
+                        <label for="new-password" class="block text-blue-200 font-medium mb-2">New Password</label>
+                        <input type="password" id="new-password" name="new_password" required 
+                               class="w-full p-3 rounded-lg bg-white/20 text-white placeholder-blue-200 border border-blue-300 focus:border-blue-500 focus:outline-none" 
+                               placeholder="Enter your new password">
+                    </div>
+
+                    <div>
+                        <label for="confirm-password" class="block text-blue-200 font-medium mb-2">Confirm New Password</label>
+                        <input type="password" id="confirm-password" name="confirm_password" required 
+                               class="w-full p-3 rounded-lg bg-white/20 text-white placeholder-blue-200 border border-blue-300 focus:border-blue-500 focus:outline-none" 
+                               placeholder="Confirm your new password">
+                    </div>
+                </div>
+
+                <div id="password-flash-messages" class="mt-4"></div>
+
+                <div class="flex gap-3 mt-6">
+                    <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg transition">
+                        Update Password
+                    </button>
+                    <button type="button" id="cancel-password-change" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Password change modal
+    const passwordModal = document.getElementById('password-modal');
+    const changePasswordBtn = document.getElementById('change-password-btn');
+    const closePasswordModal = document.getElementById('close-password-modal');
+    const cancelPasswordChange = document.getElementById('cancel-password-change');
+    const passwordForm = document.getElementById('change-password-form');
+    
+    // Show password modal
+    if (changePasswordBtn) {
+        changePasswordBtn.addEventListener('click', () => {
+            passwordModal.classList.add('active');
+        });
+    }
+    
+    // Close password modal
+    function closePasswordModalFunc() {
+        passwordModal.classList.remove('active');
+        passwordForm.reset();
+        document.getElementById('password-flash-messages').innerHTML = '';
+    }
+    
+    if (closePasswordModal) {
+        closePasswordModal.addEventListener('click', closePasswordModalFunc);
+    }
+    
+    if (cancelPasswordChange) {
+        cancelPasswordChange.addEventListener('click', closePasswordModalFunc);
+    }
+    
+    // Close on overlay click
+    passwordModal.addEventListener('click', (e) => {
+        if (e.target === passwordModal) closePasswordModalFunc();
+    });
+    
+    // Handle password change form
+    if (passwordForm) {
+        passwordForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            // Client-side validation
+            if (newPassword !== confirmPassword) {
+                showPasswordMessage('Passwords do not match', 'error');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                showPasswordMessage('New password must be at least 6 characters long', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/user/change-password', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        current_password: currentPassword,
+                        new_password: newPassword
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showPasswordMessage('Password updated successfully!', 'success');
+                    setTimeout(() => {
+                        closePasswordModalFunc();
+                    }, 2000);
+                } else {
+                    showPasswordMessage(data.message, 'error');
+                }
+            } catch (error) {
+                showPasswordMessage('An error occurred. Please try again.', 'error');
+            }
+        });
+    }
+    
+    function showPasswordMessage(message, type = 'error') {
+        const container = document.getElementById('password-flash-messages');
+        const className = type === 'error' ? 'bg-red-500/20 text-red-200' : 'bg-green-500/20 text-green-200';
+        container.innerHTML = `<div class="p-3 rounded-lg ${className}">${message}</div>`;
+    }
+    
+    // Account danger zone actions
+    const deactivateBtn = document.getElementById('deactivate-account-btn');
+    const deleteBtn = document.getElementById('delete-account-btn');
+    
+    if (deactivateBtn) {
+        deactivateBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to deactivate your account? This will hide your profile but preserve your data.')) {
+                // Implementation for account deactivation
+                alert('Account deactivation feature coming soon!');
+            }
+        });
+    }
+    
+    if (deleteBtn) {
+        deleteBtn.addEventListener('click', () => {
+            const confirmed = confirm('Are you absolutely sure you want to DELETE your account? This action cannot be undone and will permanently remove all your data including order history.');
+            if (confirmed) {
+                const doubleConfirm = prompt('Type "DELETE" to confirm account deletion:');
+                if (doubleConfirm === 'DELETE') {
+                    // Implementation for account deletion
+                    alert('Account deletion feature coming soon!');
+                } else {
+                    alert('Account deletion cancelled.');
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

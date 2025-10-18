@@ -1,0 +1,1313 @@
+/* ---- Google Font Import ---- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ---- CSS Variables (Color Palette) ---- */
+:root {
+    --flamenco-rose: #FF6B6B;
+    --sunset-tangerine: #FF8E53;
+    --ibiza-lavender: #ce38ff;
+    --seafoam: #a5f3eb;
+    --deep-ocean: #10151e;
+    --darker-ocean: #0a0d14;
+    --midnight-blue: #151c2a;
+    --rich-navy: #121a28;
+    --sand-beige: #fef6e4;
+}
+
+/* ---- Keyframe Animations ---- */
+@keyframes radiantBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes spin { /* For loading spinner */
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Floating elements animation for Deals page */
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Discount badge pulse animation */
+@keyframes pulse {
+    0% { transform: rotate(-5deg) scale(1); }
+    50% { transform: rotate(-5deg) scale(1.05); }
+    100% { transform: rotate(-5deg) scale(1); }
+}
+
+/* Deal Timer blink animation */
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.5; }
+}
+
+/* Floating map pins animation for Cities page */
+@keyframes floatPin {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Floating contact icons animation for Contact page */
+@keyframes floatContact {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* ---- General Body & Typography Styles ---- */
+body {
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+    background: linear-gradient(270deg, #07101f, #111a2a, #192133, #131a25);
+    background-size: 800% 800%;
+    animation: radiantBackground 20s ease infinite;
+    color: #f0f0f0;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    transition: background 0.5s ease;
+}
+
+/* ---- Page Header Styles (General) ---- */
+.page-header {
+    background: linear-gradient(135deg, #0a1018, #121e33); /* Default for restaurants, cities */
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 0 0 50% 50% / 10%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    margin-bottom: 40px;
+    position: relative; /* For floating elements */
+    overflow: hidden; /* For floating elements */
+}
+
+/* ---- Hero Section Styles (Index.html specific) ---- */
+.hero-gradient {
+    background: linear-gradient(135deg, #07101f 0%, #121e33 100%);
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 0 0 50% 50% / 10%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    background-image: url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1470&auto=format&fit=crop");
+    background-blend-mode: soft-light;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Location Dropdown Styles (Index.html specific) */
+.location-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    z-index: 50;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    color: #333; /* Ensure text is visible on white background */
+}
+.location-dropdown.active {
+    max-height: 300px;
+    overflow-y: auto;
+}
+.area-search-icon {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #192133;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.area-search-icon:hover {
+    color: #121e33;
+}
+#map-container {
+    height: 300px;
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 20px;
+    display: none;
+}
+
+
+/* ---- Header & Navigation Styles ---- */
+header {
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-in-out;
+    background: var(--midnight-blue); /* Consistent with modal background */
+    border-radius: 0 0 20px 20px;
+    box-shadow: inset 0 -1px 5px rgba(0, 0, 0, 0.3);
+}
+.mobile-menu.active {
+    max-height: 500px;
+}
+
+/* ---- Feature Section Styles ---- */
+.features-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, rgba(7, 16, 31, 0.9), rgba(18, 30, 51, 0.9));
+}
+.feature-card {
+    background: linear-gradient(135deg, #121e33, #0a1018);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #3B82F6, #1E40AF);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 2rem;
+    color: white;
+}
+
+/* ---- Modal & Overlay Styles ---- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+.modal-container {
+    background: linear-gradient(135deg, #121e33, #07101f);
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px; /* Default max-width for smaller modals */
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid #192133;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+/* Specific modal sizes for consistency if needed - this will override max-width for auth/cart */
+#auth-modal .modal-container,
+#cart-modal .modal-container {
+    max-width: 400px;
+}
+#order-tracking-modal .modal-container { /* Added for Order Tracking Modal */
+    max-width: 600px; /* Larger width for tracking */
+}
+#order-history-modal .modal-container { /* Added for Order History Modal */
+    max-width: 800px; /* Even larger for history */
+}
+
+
+.modal-overlay.active .modal-container {
+    transform: translateY(0);
+}
+.close-btn {
+    transition: transform 0.3s ease;
+    color: var(--seafoam);
+}
+.close-btn:hover {
+    transform: rotate(90deg);
+    color: white;
+}
+.modal-container::-webkit-scrollbar {
+    width: 6px;
+}
+.modal-container::-webkit-scrollbar-track {
+    background: #121e33;
+    border-radius: 10px;
+}
+.modal-container::-webkit-scrollbar-thumb {
+    background: #192133;
+    border-radius: 10px;
+}
+
+/* ---- Tab & Form Styles (inside modals) ---- */
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: block;
+}
+.tab-btn {
+    padding: 10px 20px;
+    border-bottom: 2px solid transparent;
+    color: var(--seafoam);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer; /* Added cursor */
+}
+.tab-btn.active {
+    border-bottom-color: var(--blue-500); /* Use Tailwind blue-500 equivalent */
+    color: white;
+    font-weight: 600;
+}
+.tab-btn:hover:not(.active) {
+    color: white;
+}
+.input-field {
+    transition: border-color 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid #192133;
+    color: white;
+}
+.input-field:focus {
+    border-color: #4299e1;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.5);
+}
+.social-btn {
+    transition: all 0.3s ease;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid #192133;
+    color: white;
+}
+.social-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    background-color: rgba(255, 255, 255, 0.07);
+}
+.form-label {
+    color: var(--seafoam);
+}
+.submit-btn {
+    background: linear-gradient(135deg, #192133, #121e33);
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+.error-message {
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+    height: 0; /* Initially hide the space for the error message */
+    overflow: hidden; /* Hide overflow content */
+}
+.error-message:not(:empty) {
+    opacity: 1;
+    transform: translateY(0);
+    height: auto; /* Show height when content is present */
+    margin-top: 4px; /* Add some space when visible */
+}
+
+
+/* ---- Cart Styles ---- */
+.cart-button {
+    position: fixed;
+    bottom: 160px; /* Adjusted to accommodate back-to-top button and new quick action buttons on contact page */
+    right: 20px;
+    background-color: #192133;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s;
+    z-index: 100;
+}
+.cart-button:hover {
+    background-color: #121e33;
+    transform: translateY(-5px);
+}
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--flamenco-rose);
+    color: white;
+    font-size: 12px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.cart-modal {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 350px;
+    max-width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #121e33, #07101f);
+    z-index: 1001;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+    transition: right 0.3s ease;
+    padding: 20px;
+    display: flex; /* Added for flexbox layout within modal */
+    flex-direction: column; /* Arrange content vertically */
+}
+.cart-modal.active {
+    right: 0;
+}
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    display: none;
+}
+.cart-overlay.active {
+    display: block;
+}
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.cart-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+.cart-item-details {
+    flex-grow: 1;
+}
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+}
+.cart-item-quantity {
+    width: 30px;
+    text-align: center;
+    font-weight: bold;
+    margin: 0 5px;
+}
+.quantity-btn {
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.quantity-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.checkout-btn {
+    background: linear-gradient(135deg, #192133, #121e33);
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 20px;
+    width: 100%;
+    text-align: center;
+}
+.checkout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ---- Utility Styles ---- */
+.back-to-top {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: none;
+    background-color: #192133;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s;
+    z-index: 100;
+}
+.back-to-top:hover {
+    background-color: #121e33;
+    transform: translateY(-5px) rotate(-10deg);
+}
+.mini-toast {
+    position: fixed;
+    bottom: 100px;
+    right: 20px;
+    background-color: #192133;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    font-size: 14px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+.mini-toast.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+.animate-bounce {
+    animation: bounce 1s;
+}
+
+/* ---- Restaurants Page Specific Styles (Added/Modified) ---- */
+/* Overrides general .page-header */
+section.page-header:not(.deals-header):not(.contact-header):not(.cities-header) {
+    background-image: url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1470&auto=format&fit=crop");
+    background-blend-mode: soft-light;
+    background-size: cover;
+    background-position: center;
+    opacity: 1;
+}
+
+.restaurant-header {
+    background: linear-gradient(135deg, #07101f 0%, #121e33 100%);
+    padding: 100px 0 60px;
+    margin-top: -80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.restaurant-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Default placeholder, overridden by specific restaurant pages */
+    background-image: url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1470&auto=format&fit=crop"); /* Generic food image */
+    background-blend-mode: soft-light;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.3;
+    z-index: 1;
+}
+
+.restaurant-header-content {
+    position: relative;
+    z-index: 2;
+}
+
+.search-box {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 50px;
+    padding: 12px 20px;
+    padding-left: 50px; /* Space for search icon */
+    transition: all 0.3s ease;
+}
+.search-box::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+.search-box:focus {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.4);
+    outline: none;
+}
+
+.filter-section {
+    background: linear-gradient(135deg, #121e33, #0a1018);
+    border-radius: 12px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+.filter-btn {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--seafoam);
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+.filter-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+.filter-btn.active {
+    background-color: var(--blue-500); /* Example: a blue-500 from Tailwind palette */
+    color: white;
+    border-color: var(--blue-500);
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+}
+
+.restaurant-card {
+    background: linear-gradient(135deg, #121e33, #0a1018);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.restaurant-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.menu-item-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: linear-gradient(135deg, #121e33, #0a1018);
+    border-radius: 20px;
+    overflow: hidden;
+    color: #d0d0d0;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.menu-item-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.menu-item-card img {
+    transition: transform 0.5s ease;
+}
+
+.menu-item-card:hover img {
+    transform: scale(1.10);
+}
+
+.category-section {
+    background: linear-gradient(135deg, rgba(18, 30, 51, 0.8), rgba(10, 16, 24, 0.8));
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+/* Add to Cart Button for restaurant menu items */
+.add-to-cart-btn {
+    background: linear-gradient(135deg, #10b981, #059669); /* Green gradient */
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+.add-to-cart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+
+/* Loading and No Results States */
+.loading, .no-results {
+    display: none; /* Hidden by default */
+    text-align: center;
+    padding: 50px 0;
+    color: var(--blue-200);
+}
+.loading.show, .no-results.show {
+    display: block;
+}
+.spinner {
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    border-top: 4px solid var(--blue-500); /* Use a blue color for the spinner */
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+/* Order History / Tracking Modals (New Styles) */
+.order-history-item,
+.order-tracking-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+}
+.order-history-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+/* Specific button for Order History in header (if you add one) */
+#order-history-btn {
+    background-color: #3B82F6; /* Tailwind blue-500 */
+    color: white;
+    padding: 8px 16px;
+    border-radius: 9999px; /* rounded-full */
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+    display: none; /* Hidden by default, shown by JS when logged in */
+}
+
+#order-history-btn:hover {
+    background-color: #2563EB; /* Tailwind blue-600 */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ---- Deals Page Specific Styles ---- */
+/* Overrides .page-header to provide a different background for deals.html */
+.page-header.deals-header {
+    background-image: url("https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?q=80&w=1470&auto=format&fit=crop");
+    background-blend-mode: soft-light;
+    background-size: cover;
+    background-position: center;
+    opacity: 1; /* Ensure this is not affecting overall opacity of content */
+}
+
+/* Floating elements animation container */
+.floating-deals {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Individual floating emoji/icon */
+.floating-deal {
+    position: absolute;
+    font-size: 2rem;
+    color: rgba(255, 107, 107, 0.1); /* Subtle red tint */
+    animation: float 15s infinite linear;
+}
+
+/* Deal Card */
+.deal-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: linear-gradient(135deg, #121e33, #0a1018);
+    border-radius: 20px;
+    overflow: hidden;
+    color: #f0f0f0;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    position: relative; /* Needed for absolute positioning of discount badge */
+}
+
+.deal-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.deal-card img {
+    transition: transform 0.5s ease;
+}
+
+.deal-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Discount badge */
+.discount-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: linear-gradient(45deg, #ff6b6b, #ee5253); /* Red gradient */
+    color: white;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    transform: rotate(5deg); /* Slightly tilted */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 5;
+    animation: pulse 2s infinite; /* Apply pulse animation */
+}
+
+/* Featured Deal */
+.featured-deal {
+    background: linear-gradient(135deg, #1e3a8a, #1e40af); /* Darker blue gradient */
+    border: 2px solid #3b82f6; /* Blue border */
+    position: relative;
+}
+
+.featured-deal::before {
+    content: '🔥 FEATURED';
+    position: absolute;
+    top: -10px;
+    left: 20px;
+    background: #f59e0b; /* Yellow background */
+    color: white;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 10;
+}
+
+/* Deal Order Button */
+.deal-order-btn {
+    background: linear-gradient(135deg, #3B82F6, #1E40AF); /* Blue gradient */
+    color: white;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    padding: 12px 24px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.deal-order-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    background: linear-gradient(135deg, #2563EB, #1D4ED8); /* Darker blue on hover */
+}
+
+/* Deal Timer */
+.deal-timer {
+    background: rgba(0, 0, 0, 0.8);
+    color: #ff6b6b; /* Red color for timer */
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.timer-icon {
+    margin-right: 5px;
+    animation: blink 1s infinite;
+}
+
+/* ---- Cities Page Specific Styles ---- */
+.page-header.cities-header {
+    background-image: url("https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?q=80&w=1470&auto=format&fit=crop");
+    background-blend-mode: soft-light;
+    background-size: cover;
+    background-position: center;
+    opacity: 1;
+    position: relative;
+}
+
+.page-header-content {
+    position: relative;
+    z-index: 10; /* Higher than floating pins */
+}
+
+.floating-pins {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.floating-pin {
+    position: absolute;
+    font-size: 2rem;
+    color: rgba(59, 130, 246, 0.2);
+    animation: floatPin 20s infinite linear;
+}
+
+.city-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: linear-gradient(135deg, #121e33, #0a1018);
+    border-radius: 20px;
+    overflow: hidden;
+    color: #d0d0d0;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    position: relative;
+}
+
+.city-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.city-card img {
+    transition: transform 0.5s ease;
+}
+
+.city-card:hover img {
+    transform: scale(1.05);
+}
+
+.city-image-container {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.city-image-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+    z-index: 1;
+}
+
+.city-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.city-image-container .absolute {
+    z-index: 2;
+}
+
+.division-section {
+    background: linear-gradient(135deg, rgba(18, 30, 51, 0.8), rgba(10, 16, 24, 0.8));
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.division-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+}
+
+.division-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #3B82F6, #1E40AF);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    font-size: 1.5rem;
+    color: white;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.city-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.city-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.city-item:hover {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: #3B82F6;
+    transform: translateY(-2px);
+}
+
+.city-item i {
+    margin-right: 10px;
+    color: #3B82F6;
+}
+
+.stats-card {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(30, 64, 175, 0.1));
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+}
+
+.stats-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #3B82F6, #1E40AF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.coming-soon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: linear-gradient(45deg, #f59e0b, #d97706);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: bold;
+    z-index: 3;
+}
+
+.active-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: linear-gradient(45deg, #10b981, #059669);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: bold;
+    z-index: 3;
+}
+
+.request-service-btn {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.request-service-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+}
+
+/* ---- Contact Page Specific Styles ---- */
+.page-header.contact-header {
+    background-image: url("https://images.unsplash.com/photo-1423666639041-f56000c27a9a?q=80&w=1474&auto=format&fit=crop");
+    background-blend-mode: soft-light;
+    background-size: cover;
+    background-position: center;
+    opacity: 1; /* Ensure this is not affecting overall opacity of content */
+}
+
+.floating-contacts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.floating-contact {
+    position: absolute;
+    font-size: 2rem;
+    color: rgba(59, 130, 246, 0.1); /* Subtle blue tint */
+    animation: floatContact 18s infinite linear;
+}
+
+.contact-card {
+    background: linear-gradient(135deg, #121e33, #0a1018);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transition: left 0.5s;
+}
+
+.contact-card:hover::before {
+    left: 100%;
+}
+
+.contact-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--sunset-tangerine), var(--flamenco-rose)); /* Orange gradient as default for contact */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 2rem;
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3); /* Red shadow */
+}
+
+.contact-form {
+    background: linear-gradient(135deg, rgba(18, 30, 51, 0.8), rgba(10, 16, 24, 0.8));
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 30px;
+}
+
+.form-input, .form-textarea {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: white;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.form-input:focus, .form-textarea:focus {
+    outline: none;
+    border-color: var(--sunset-tangerine); /* Orange focus */
+    box-shadow: 0 0 0 2px rgba(255, 142, 83, 0.5);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.form-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, var(--sunset-tangerine), var(--flamenco-rose)); /* Orange-red gradient */
+    color: white;
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    font-size: 16px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4); /* Red shadow on hover */
+}
+
+.faq-section {
+    background: linear-gradient(135deg, rgba(18, 30, 51, 0.8), rgba(10, 16, 24, 0.8));
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.faq-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+}
+
+.faq-question {
+    cursor: pointer;
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+.faq-question:hover {
+    color: var(--sunset-tangerine); /* Orange hover for FAQ question */
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    color: var(--seafoam);
+    line-height: 1.6;
+}
+
+.faq-answer.active {
+    max-height: 200px; /* Increased max-height for longer answers */
+    padding-bottom: 20px;
+}
+
+.faq-icon {
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(180deg);
+}
+
+.search-faq {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    padding: 12px 20px 12px 50px;
+    color: white;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.search-faq:focus {
+    outline: none;
+    border-color: var(--sunset-tangerine); /* Orange focus */
+    box-shadow: 0 0 0 2px rgba(255, 142, 83, 0.3);
+}
+
+.search-faq::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.quick-action {
+    background: linear-gradient(135deg, rgba(255, 142, 83, 0.1), rgba(255, 107, 107, 0.1)); /* Orange-red gradient */
+    border: 1px solid rgba(255, 142, 83, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.quick-action:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 142, 83, 0.2);
+    border-color: var(--sunset-tangerine);
+}
+
+/* Success/Error Messages */
+.message {
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: none;
+}
+
+.message.success {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid #10b981;
+    color: #10b981;
+}
+
+.message.error {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid #ef4444;
+    color: #ef4444;
+}
+
+.message.show {
+    display: block;
+}

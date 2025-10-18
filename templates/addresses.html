@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+
+{% block title %}My Addresses - GrubGo{% endblock %}
+
+{% block content %}
+<section class="min-h-screen bg-gradient-to-br from-gray-900 to-blue-900 py-8">
+    <div class="container mx-auto px-4">
+        <!-- Header -->
+        <div class="bg-gray-800 rounded-lg shadow-xl p-6 mb-6 border border-gray-700">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-bold text-white">
+                        <i class="fas fa-map-marker-alt text-blue-400 mr-3"></i>My Addresses
+                    </h1>
+                    <p class="text-gray-300 mt-1">Manage your delivery addresses</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <a href="{{ url_for('profile') }}" class="text-blue-400 hover:text-blue-300">
+                        <i class="fas fa-arrow-left mr-2"></i>Back to Profile
+                    </a>
+                    <a href="{{ url_for('orders') }}" class="text-purple-400 hover:text-purple-300">
+                        <i class="fas fa-shopping-bag mr-2"></i>My Orders
+                    </a>
+                    <button id="add-address-btn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                        <i class="fas fa-plus mr-2"></i>Add New Address
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current Address (from user profile) -->
+        {% if current_user.address %}
+        <div class="bg-gray-800 rounded-lg shadow-xl p-6 mb-6 border-l-4 border-blue-500 border border-gray-700">
+            <div class="flex items-start justify-between">
+                <div class="flex-1">
+                    <div class="flex items-center mb-2">
+                        <h3 class="text-lg font-semibold text-white">Primary Address</h3>
+                        <span class="ml-3 bg-blue-900 text-blue-200 px-2 py-1 rounded-full text-xs font-medium">Default</span>
+                    </div>
+                    <div class="text-gray-300 space-y-1">
+                        <p class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-gray-400 mr-2 w-4"></i>
+                            {{ current_user.address }}
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-city text-gray-500 mr-2 w-4"></i>
+                            {{ current_user.city or 'City not specified' }}
+                        </p>
+                        {% if current_user.phone %}
+                        <p class="flex items-center">
+                            <i class="fas fa-phone text-gray-500 mr-2 w-4"></i>
+                            {{ current_user.phone }}
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="flex space-x-2">
+                    <button onclick="editPrimaryAddress()" class="text-blue-400 hover:text-blue-300">
+                        <i class="fas fa-edit"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Additional Addresses -->
+        <div class="bg-gray-800 rounded-lg shadow-xl p-6 mb-6 border border-gray-700">
+            <h2 class="text-xl font-bold text-white mb-4">
+                <i class="fas fa-list mr-2 text-green-400"></i>Additional Addresses
+            </h2>
+            
+            <div id="addresses-list" class="space-y-4">
+                <!-- Additional addresses will be loaded here -->
+                <div class="text-center py-8">
+                    <i class="fas fa-spinner fa-spin text-blue-400 text-2xl mb-2"></i>
+                    <p class="text-gray-200">Loading addresses...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Address Quick Actions -->
+        <div class="bg-gray-800 rounded-lg shadow-xl p-6 border border-gray-700">
+            <h2 class="text-xl font-bold text-white mb-4">
+                <i class="fas fa-bolt mr-2 text-yellow-400"></i>Quick Actions
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <button onclick="getCurrentLocation()" class="flex items-center justify-center p-4 border border-gray-600 rounded-lg hover:bg-gray-700 hover:border-blue-500 transition">
+                    <div class="text-center">
+                        <i class="fas fa-location-arrow text-blue-400 text-2xl mb-2"></i>
+                        <p class="font-medium text-white">Use Current Location</p>
+                        <p class="text-sm text-gray-400">Auto-detect your address</p>
+                    </div>
+                </button>
+                
+                <button onclick="searchAddress()" class="flex items-center justify-center p-4 border border-gray-600 rounded-lg hover:bg-gray-700 hover:border-green-500 transition">
+                    <div class="text-center">
+                        <i class="fas fa-search-location text-green-400 text-2xl mb-2"></i>
+                        <p class="font-medium text-white">Search Address</p>
+                        <p class="text-sm text-gray-400">Find address on map</p>
+                    </div>
+                </button>
+                
+                <button onclick="showAddressTips()" class="flex items-center justify-center p-4 border border-gray-600 rounded-lg hover:bg-gray-700 hover:border-purple-500 transition">
+                    <div class="text-center">
+                        <i class="fas fa-lightbulb text-purple-400 text-2xl mb-2"></i>
+                        <p class="font-medium text-white">Address Tips</p>
+                        <p class="text-sm text-gray-400">Best practices for delivery</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Add/Edit Address Modal -->
+<div id="address-modal" class="modal-overlay">
+    <div class="modal-container max-w-2xl">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-white" id="address-modal-title">Add New Address</h2>
+                <button id="close-address-modal" class="close-btn text-2xl">&times;</button>
+            </div>
+            
+            <form id="address-form" class="space-y-4">
+                <input type="hidden" id="address-id" name="address_id">
+                
+                <div>
+                    <label for="address-label" class="block text-blue-200 font-medium mb-2">Address Label *</label>
+                    <select id="address-label" name="label" required 
+                            class="w-full p-3 rounded-lg bg-white/20 text-white border border-blue-300 focus:border-blue-500 focus:outline-none">
+                        <option value="">Select a label</option>
+                        <option value="Home">🏠 Home</option>
+                        <option value="Work">🏢 Work</option>
+                        <option value="School">🎓 School</option>
+                        <option value="Friend">👫 Friend's Place</option>
+                        <option value="Other">📍 Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="address-line1" class="block text-blue-200 font-medium mb-2">Address Line 1 *</label>
+                    <input type="text" id="address-line1" name="address_line_1" required 
+                           class="w-full p-3 rounded-lg bg-white/20 text-white placeholder-blue-200 border border-blue-300 focus:border-blue-500 focus:outline-none" 
+                           placeholder="House/Flat number, Street name">
+                </div>
+
+                <div>
+                    <label for="address-line2" class="block text-blue-200 font-medium mb-2">Address Line 2</label>
+                    <input type="text" id="address-line2" name="address_line_2" 
+                           class="w-full p-3 rounded-lg bg-white/20 text-white placeholder-blue-200 border border-blue-300 focus:border-blue-500 focus:outline-none" 
+                           placeholder="Area, Landmark (optional)">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="address-city" class="block text-blue-200 font-medium mb-2">City *</label>
+                        <input type="text" id="address-city" name="city" required 
+                               class="w-full p-3 rounded-lg bg-white/20 text-white placeholder-blue-200 border border-blue-300 focus:border-blue-500 focus:outline-none" 
+                               placeholder="Your city">
+                    </div>
+                    
+                    <div>
+                        <label for="address-postal" class="block text-blue-200 font-medium mb-2">Postal Code</label>
+                        <input type="text" id="address-postal" name="postal_code" 
+                               class="w-full p-3 rounded-lg bg-white/20 text-white placeholder-blue-200 border border-blue-300 focus:border-blue-500 focus:outline-none" 
+                               placeholder="Postal code">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="address-phone" class="block text-blue-200 font-medium mb-2">Phone Number</label>
+                    <input type="tel" id="address-phone" name="phone" 
+                           class="w-full p-3 rounded-lg bg-white/20 text-white placeholder-blue-200 border border-blue-300 focus:border-blue-500 focus:outline-none" 
+                           placeholder="Phone for this address (optional)">
+                </div>
+
+                <div class="flex items-center">
+                    <input type="checkbox" id="is-default" name="is_default" 
+                           class="w-4 h-4 text-blue-600 bg-white/20 border-blue-300 rounded focus:ring-blue-500">
+                    <label for="is-default" class="ml-2 text-blue-200">Set as default address</label>
+                </div>
+
+                <div id="address-flash-messages" class="mt-4"></div>
+
+                <div class="flex gap-3 mt-6">
+                    <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg transition">
+                        <i class="fas fa-save mr-2"></i>Save Address
+                    </button>
+                    <button type="button" id="cancel-address" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Address Tips Modal -->
+<div id="tips-modal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-white">Address Tips</h2>
+                <button id="close-tips-modal" class="close-btn text-2xl">&times;</button>
+            </div>
+            
+            <div class="space-y-4 text-blue-200">
+                <div class="flex items-start space-x-3">
+                    <i class="fas fa-check-circle text-green-400 mt-1"></i>
+                    <div>
+                        <h4 class="font-medium text-white">Be Specific</h4>
+                        <p class="text-sm">Include house/flat number, floor, and building name</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-3">
+                    <i class="fas fa-check-circle text-green-400 mt-1"></i>
+                    <div>
+                        <h4 class="font-medium text-white">Add Landmarks</h4>
+                        <p class="text-sm">Mention nearby landmarks or recognizable buildings</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-3">
+                    <i class="fas fa-check-circle text-green-400 mt-1"></i>
+                    <div>
+                        <h4 class="font-medium text-white">Correct Phone Number</h4>
+                        <p class="text-sm">Ensure your phone number is reachable for delivery</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-3">
+                    <i class="fas fa-check-circle text-green-400 mt-1"></i>
+                    <div>
+                        <h4 class="font-medium text-white">Gate/Security Info</h4>
+                        <p class="text-sm">Mention gate codes or security instructions if needed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="close-tips" class="mt-6 w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 rounded-lg transition">
+                Got it!
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script src="{{ url_for('static', filename='js/pages/addresses.js') }}"></script>
+{% endblock %}

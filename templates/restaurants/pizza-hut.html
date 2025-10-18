@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+
+{% block title %}Pizza Hut - GrubGo{% endblock %}
+
+{% block content %}
+    <section class="page-header text-white">
+        <div class="container mx-auto px-4 page-header-content">
+            <div class="flex items-center space-x-6">
+                <img src="https://i.ibb.co/23B8f2hQ/pizzahut.webp" alt="Pizza Hut" class="w-24 h-24 rounded-full object-cover">
+                <div>
+                    <h1 class="text-4xl md:text-5xl font-bold mb-2">Pizza Hut</h1>
+                    <div class="flex items-center space-x-4 text-lg">
+                        <span class="flex items-center">
+                            <i class="fas fa-star text-yellow-400 mr-1"></i>
+                            4.3
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-clock mr-1"></i>
+                            35-45 min
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-1"></i>
+                            GEC Circle, Chittagong
+                        </span>
+                    </div>
+                    <p class="text-blue-200 mt-2">Italian • Pizza</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-8">
+        <div class="container mx-auto px-4">
+            <!-- Menu Categories -->
+            <div class="mb-8">
+                <div class="flex space-x-4 overflow-x-auto pb-2">
+                    <button class="category-btn active px-6 py-2 bg-blue-600 text-white rounded-full whitespace-nowrap" data-category="all">All Items</button>
+                    <button class="category-btn px-6 py-2 bg-gray-700 text-white rounded-full whitespace-nowrap hover:bg-blue-600" data-category="pizza">Pizza</button>
+                    <button class="category-btn px-6 py-2 bg-gray-700 text-white rounded-full whitespace-nowrap hover:bg-blue-600" data-category="pasta">Pasta</button>
+                    <button class="category-btn px-6 py-2 bg-gray-700 text-white rounded-full whitespace-nowrap hover:bg-blue-600" data-category="sides">Sides</button>
+                    <button class="category-btn px-6 py-2 bg-gray-700 text-white rounded-full whitespace-nowrap hover:bg-blue-600" data-category="beverages">Beverages</button>
+                </div>
+            </div>
+
+            <!-- Menu Items -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Pizza -->
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="pizza">
+                    <img src="https://i.ibb.co/zHHdyygJ/margarita-pizza.webp" alt="Margherita Pizza" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Margherita Pizza (Large)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Fresh mozzarella, tomato sauce, and basil leaves on our signature crust</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳890</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="ph-margherita" 
+                                    data-item-name="Margherita Pizza (Large)" 
+                                    data-item-price="890" 
+                                    data-item-image="https://i.ibb.co/qjZCvNf/margherita.jpg"
+                                    data-restaurant-id="2" 
+                                    data-restaurant-name="Pizza Hut">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="pizza">
+                    <img src="https://i.ibb.co/BHPTNkCP/11a90f6999d599cc1039e5f7f9301feb.jpg" alt="Pepperoni Pizza" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Pepperoni Pizza (Large)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Classic pepperoni with mozzarella cheese and our signature tomato sauce</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳1190</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="ph-pepperoni" 
+                                    data-item-name="Pepperoni Pizza (Large)" 
+                                    data-item-price="1190" 
+                                    data-item-image="https://i.ibb.co/L5JTBTm/pepperoni.jpg"
+                                    data-restaurant-id="2" 
+                                    data-restaurant-name="Pizza Hut">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="pizza">
+                    <img src="https://i.ibb.co/vnnRBxX/42c6623abb5bdfdcb46751de02df388d.jpg" alt="Supreme Pizza" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Supreme Pizza (Large)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Pepperoni, sausage, bell peppers, onions, mushrooms, and olives</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳1590</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="ph-supreme" 
+                                    data-item-name="Supreme Pizza (Large)" 
+                                    data-item-price="1590" 
+                                    data-item-image="https://i.ibb.co/DKXtN8J/supreme.jpg"
+                                    data-restaurant-id="2" 
+                                    data-restaurant-name="Pizza Hut">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="pizza">
+                    <img src="https://i.ibb.co/ynMSSPFL/22bc8245a6a14c902b2b24a1f9e8502b.jpg" alt="Meat Lovers Pizza" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Meat Lovers Pizza (Large)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Pepperoni, sausage, bacon, ham, and ground beef</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳1790</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="ph-meat-lovers" 
+                                    data-item-name="Meat Lovers Pizza (Large)" 
+                                    data-item-price="1790" 
+                                    data-item-image="https://i.ibb.co/sgL3ZmJ/meat-lovers.jpg"
+                                    data-restaurant-id="2" 
+                                    data-restaurant-name="Pizza Hut">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pasta -->
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="pasta">
+                    <img src="https://i.ibb.co/KxRZNnsH/0ea3262cfb73cbef0c1276c71799e473.jpg" alt="Chicken Alfredo" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Chicken Alfredo Pasta</h3>
+                        <p class="text-gray-300 text-sm mb-3">Grilled chicken with fettuccine in creamy alfredo sauce</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳650</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="ph-chicken-alfredo" 
+                                    data-item-name="Chicken Alfredo Pasta" 
+                                    data-item-price="650" 
+                                    data-item-image="https://i.ibb.co/nPzZhYj/alfredo.jpg"
+                                    data-restaurant-id="2" 
+                                    data-restaurant-name="Pizza Hut">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="pasta">
+                    <img src="https://i.ibb.co/q3DStJXx/a25768e0d6dc5de94a17af28d91807c9.jpg" alt="Carbonara Pasta" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Carbonara Pasta</h3>
+                        <p class="text-gray-300 text-sm mb-3">Creamy pasta with bacon, eggs, and parmesan cheese</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳590</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="ph-carbonara" 
+                                    data-item-name="Carbonara Pasta" 
+                                    data-item-price="590" 
+                                    data-item-image="https://i.ibb.co/nM3J5Xj/carbonara.jpg"
+                                    data-restaurant-id="2" 
+                                    data-restaurant-name="Pizza Hut">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sides -->
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="sides">
+                    <img src="https://i.ibb.co/q37H8KF3/f346cc043f06731be0cdc291cccc2351.jpg" alt="Garlic Bread" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Garlic Bread</h3>
+                        <p class="text-gray-300 text-sm mb-3">Freshly baked bread with garlic butter and herbs</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳280</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="ph-garlic-bread" 
+                                    data-item-name="Garlic Bread" 
+                                    data-item-price="280" 
+                                    data-item-image="https://i.ibb.co/HdJpDWc/garlic-bread.jpg"
+                                    data-restaurant-id="2" 
+                                    data-restaurant-name="Pizza Hut">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="sides">
+                    <img src="https://i.ibb.co/rG20yBFN/grilled-chicken-caesar-salad-png-06262024-a1k4r3becm9ltcsl.png" alt="Caesar Salad" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Caesar Salad</h3>
+                        <p class="text-gray-300 text-sm mb-3">Fresh romaine lettuce with parmesan, croutons, and caesar dressing</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳420</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="ph-caesar-salad" 
+                                    data-item-name="Caesar Salad" 
+                                    data-item-price="420" 
+                                    data-item-image="https://i.ibb.co/zSGmvBJ/caesar-salad.jpg"
+                                    data-restaurant-id="2" 
+                                    data-restaurant-name="Pizza Hut">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Beverages -->
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="beverages">
+                    <img src="https://i.ibb.co/Jwc0XH56/da9dfd2c3c5a10053ce938456bdaf5f5.jpg" alt="Cola" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Cola (Large)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Ice-cold cola to pair with your pizza</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳120</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="ph-cola" 
+                                    data-item-name="Cola (Large)" 
+                                    data-item-price="120" 
+                                    data-item-image="https://i.ibb.co/YpjdYWm/cola.jpg"
+                                    data-restaurant-id="2" 
+                                    data-restaurant-name="Pizza Hut">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item-card bg-gray-800 rounded-lg overflow-hidden shadow-lg" data-category="beverages">
+                    <img src="https://i.ibb.co/wNv8DQJN/cute-chamomile-tea-75capmbvpni42cih.webp" alt="Iced Tea" class="w-full h-48 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-bold text-white mb-2">Iced Tea (Large)</h3>
+                        <p class="text-gray-300 text-sm mb-3">Refreshing iced tea with lemon</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-green-400">৳140</span>
+                            <button class="add-to-cart-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition" 
+                                    data-item-id="ph-iced-tea" 
+                                    data-item-name="Iced Tea (Large)" 
+                                    data-item-price="140" 
+                                    data-item-image="https://i.ibb.co/cTzvYRQ/iced-tea.jpg"
+                                    data-restaurant-id="2" 
+                                    data-restaurant-name="Pizza Hut">
+                                <i class="fas fa-cart-plus mr-2"></i>Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_scripts %}
+    <script>
+        // Category filtering functionality
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const category = this.dataset.category;
+                
+                // Update active button
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active', 'bg-blue-600'));
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.add('bg-gray-700'));
+                this.classList.add('active', 'bg-blue-600');
+                this.classList.remove('bg-gray-700');
+                
+                // Show/hide items
+                document.querySelectorAll('.menu-item-card').forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                console.log('Add to cart button clicked, isLoggedIn:', isLoggedIn);
+                
+                // Strong authentication check
+                if (!isLoggedIn || isLoggedIn === false || isLoggedIn === 'false') {
+                    console.log('Blocking add to cart - user not authenticated');
+                    showMiniToast('Please login to add items to cart');
+                    showAuthModal('login');
+                    return;
+                }
+                
+                console.log('User authenticated, proceeding with add to cart');
+                
+                const itemId = this.dataset.itemId;
+                const itemName = this.dataset.itemName;
+                const itemPrice = parseInt(this.dataset.itemPrice);
+                const itemImage = this.dataset.itemImage;
+                const restaurantId = parseInt(this.dataset.restaurantId);
+                const restaurantName = this.dataset.restaurantName;
+                
+                const item = {
+                    id: itemId,
+                    name: itemName,
+                    price: itemPrice,
+                    image: itemImage
+                };
+                
+                addItemToCart(item, restaurantId, restaurantName);
+            });
+        });
+    </script>
+{% endblock %}

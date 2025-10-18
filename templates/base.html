@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://i.ibb.co/0pWyj372/grubgo.png" />
+    <title>{% block title %}GrubGo - Crave it, Grab it{% endblock %}</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="relative group">
+                    <div class="flex items-center bg-gradient-to-r from-blue-500 to-blue-600 p-2 rounded-lg shadow-lg transition-all duration-300 transform group-hover:scale-105">
+                        <a href="{{ url_for('home') }}">
+                            <img src="https://i.ibb.co/0pWyj372/grubgo.png" alt="GrubGo Logo" class="h-10 filter drop-shadow-md">
+                        </a>
+                        <a href="{{ url_for('home') }}">
+                            <span class="ml-2 text-xl font-bold text-white">GrubGo</span>
+                        </a>
+                    </div>
+                    <div class="absolute -bottom-1 left-1/2 transform -translate-x-1/2 w-0 h-1 bg-blue-500 group-hover:w-full transition-all duration-300"></div>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex space-x-6" id="main-nav">
+                <a href="{{ url_for('home') }}" class="nav-link text-gray-700 hover:text-blue-500 font-medium" data-page="home">Home</a>
+                <a href="{{ url_for('restaurants') }}" class="nav-link text-gray-700 hover:text-blue-500 font-medium" data-page="restaurants">Restaurants</a>
+                <a href="{{ url_for('deals') }}" class="nav-link text-gray-700 hover:text-blue-500 font-medium" data-page="deals">Deals</a>
+                <a href="{{ url_for('cities') }}" class="nav-link text-gray-700 hover:text-blue-500 font-medium" data-page="cities">Cities We serve</a>
+                <a href="{{ url_for('contact') }}" class="nav-link text-gray-700 hover:text-blue-500 font-medium" data-page="contact">Contact</a>
+            </nav>
+            
+            <div class="flex items-center space-x-4">
+                <!-- Order History Button - Hidden by default, shown by JS when logged in -->
+                <button id="order-history-btn" class="hidden bg-purple-500 text-white px-4 py-2 rounded-full hover:bg-purple-600 transition">
+                    <i class="fas fa-history mr-2"></i>My Orders
+                </button>
+
+                <div class="relative">
+                    {% if current_user.is_authenticated %}
+                        <button id="my-account-btn" class="md:block bg-blue-500 text-white px-4 py-2 rounded-full hover:bg-blue-600 transition">
+                            <i class="fas fa-user mr-2"></i>{{ current_user.username }}
+                        </button>
+
+                        <div id="account-dropdown" class="absolute right-0 top-full mt-2 w-48 bg-white rounded-lg shadow-xl py-2 hidden z-50">
+                            <a href="{{ url_for('profile') }}" class="block px-4 py-2 text-gray-800 hover:bg-blue-500 hover:text-white">Profile</a>
+                            <a href="{{ url_for('orders') }}" class="block px-4 py-2 text-gray-800 hover:bg-blue-500 hover:text-white">Orders</a>
+                            <a href="{{ url_for('addresses') }}" class="block px-4 py-2 text-gray-800 hover:bg-blue-500 hover:text-white">Addresses</a>
+                            {% if current_user.is_admin() %}
+                            <div class="border-t border-gray-200 my-1"></div>
+                            <a href="{{ url_for('admin_dashboard') }}" class="block px-4 py-2 text-purple-600 hover:bg-purple-500 hover:text-white">
+                                <i class="fas fa-shield-alt mr-2"></i>Admin Dashboard
+                            </a>
+                            {% endif %}
+                            <div class="border-t border-gray-200 my-1"></div>
+                            <a href="{{ url_for('logout') }}" class="block px-4 py-2 text-red-600 hover:bg-red-500 hover:text-white">Logout</a>
+                        </div>
+                    {% else %}
+                        <div class="flex space-x-2">
+                            <button onclick="showAuthModal('login')" class="bg-blue-500 text-white px-4 py-2 rounded-full hover:bg-blue-600 transition">
+                                <i class="fas fa-sign-in-alt mr-2"></i>Login
+                            </button>
+                            <button onclick="showAuthModal('register')" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600 transition">
+                                <i class="fas fa-user-plus mr-2"></i>Register
+                            </button>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu md:hidden bg-white w-full">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3" id="mobile-nav">
+                <a href="{{ url_for('home') }}" class="nav-link text-gray-700 hover:text-orange-500 font-medium py-2 border-b border-gray-100" data-page="home">Home</a>
+                <a href="{{ url_for('restaurants') }}" class="nav-link text-gray-700 hover:text-orange-500 font-medium py-2 border-b border-gray-100" data-page="restaurants">Restaurants</a>
+                <a href="{{ url_for('deals') }}" class="nav-link text-gray-700 hover:text-orange-500 font-medium py-2 border-b border-gray-100" data-page="deals">Deals</a>
+                <a href="{{ url_for('cities') }}" class="nav-link text-gray-700 hover:text-orange-500 font-medium py-2 border-b border-gray-100" data-page="cities">Cities We serve</a>
+                <a href="{{ url_for('contact') }}" class="nav-link text-gray-700 hover:text-orange-500 font-medium py-2 border-b border-gray-100" data-page="contact">Contact</a>
+
+                <div class="relative">
+                    {% if current_user.is_authenticated %}
+                        <button id="mobile-account-btn" class="bg-orange-500 text-white px-4 py-2 rounded-full hover:bg-orange-600 transition w-full text-left">
+                            <i class="fas fa-user mr-2"></i>{{ current_user.username }}
+                        </button>
+
+                        <div id="mobile-account-dropdown" class="hidden mt-2">
+                            <a href="{{ url_for('profile') }}" class="block text-gray-700 hover:text-orange-500 font-medium py-2 pl-8 border-b border-gray-100">Profile</a>
+                            <a href="{{ url_for('orders') }}" class="block text-gray-700 hover:text-orange-500 font-medium py-2 pl-8 border-b border-gray-100">Orders</a>
+                            <a href="{{ url_for('addresses') }}" class="block text-gray-700 hover:text-orange-500 font-medium py-2 pl-8 border-b border-gray-100">Addresses</a>
+                            {% if current_user.is_admin() %}
+                            <a href="{{ url_for('admin_dashboard') }}" class="block text-purple-600 hover:text-purple-700 font-medium py-2 pl-8 border-b border-gray-100">
+                                <i class="fas fa-shield-alt mr-2"></i>Admin Dashboard
+                            </a>
+                            {% endif %}
+                            <a href="{{ url_for('logout') }}" id="mobile-logout-btn" class="block text-red-600 hover:text-red-700 font-medium py-2 pl-8 border-b border-gray-100">Logout</a>
+                        </div>
+                    {% else %}
+                        <div class="flex flex-col space-y-2 mt-4">
+                            <button onclick="showAuthModal('login')" class="bg-blue-500 text-white px-4 py-2 rounded-full hover:bg-blue-600 transition">
+                                <i class="fas fa-sign-in-alt mr-2"></i>Login
+                            </button>
+                            <button onclick="showAuthModal('register')" class="bg-green-500 text-white px-4 py-2 rounded-full hover:bg-green-600 transition">
+                                <i class="fas fa-user-plus mr-2"></i>Register
+                            </button>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    {% include 'footer.html' %}
+
+    <!-- Load configuration and data utilities -->
+    <script src="{{ url_for('static', filename='js/data/config.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/data/dataUtils.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/cart.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    
+    <!-- Initialize data from API -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize data when page loads
+            initializeData().then(() => {
+                console.log('Data initialization complete');
+            }).catch(error => {
+                console.error('Failed to initialize data:', error);
+            });
+        });
+    </script>
+    
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
